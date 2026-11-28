@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+build/
+dist/
+.venv/
+
+# Test and Python temporary files
+.pytest_cache/
+venv/
+*.egg-info/
+*.log/
+
+# IDE settings
+.vscode/
+.idea/

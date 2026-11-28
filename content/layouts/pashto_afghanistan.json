@@ -1,0 +1,485 @@
+{
+ "schema": 2,
+ "id": "pashto_afghanistan",
+ "name": "Pashto (Afghanistan) - Windows standard",
+ "windows_klid": "00000463",
+ "source": "content/layouts/sources/kbdpash_published.json",
+ "space": {
+  "scancode": 57,
+  "base": " ",
+  "shift": " ",
+  "altgr": "\u00a0"
+ },
+ "keys": [
+  {
+   "latin": "`",
+   "vk": "VK_OEM_3",
+   "scancode": 41,
+   "row": 0,
+   "col": 0,
+   "base": "\u200d",
+   "shift": "\u0654",
+   "altgr": "`"
+  },
+  {
+   "latin": "1",
+   "vk": "VK_1",
+   "scancode": 2,
+   "row": 0,
+   "col": 1,
+   "base": "\u06f1",
+   "shift": "!",
+   "altgr": "~"
+  },
+  {
+   "latin": "2",
+   "vk": "VK_2",
+   "scancode": 3,
+   "row": 0,
+   "col": 2,
+   "base": "\u06f2",
+   "shift": "\u066c",
+   "altgr": "@"
+  },
+  {
+   "latin": "3",
+   "vk": "VK_3",
+   "scancode": 4,
+   "row": 0,
+   "col": 3,
+   "base": "\u06f3",
+   "shift": "\u066b",
+   "altgr": "#"
+  },
+  {
+   "latin": "4",
+   "vk": "VK_4",
+   "scancode": 5,
+   "row": 0,
+   "col": 4,
+   "base": "\u06f4",
+   "shift": "\u060b",
+   "altgr": "$"
+  },
+  {
+   "latin": "5",
+   "vk": "VK_5",
+   "scancode": 6,
+   "row": 0,
+   "col": 5,
+   "base": "\u06f5",
+   "shift": "\u066a",
+   "altgr": "%"
+  },
+  {
+   "latin": "6",
+   "vk": "VK_6",
+   "scancode": 7,
+   "row": 0,
+   "col": 6,
+   "base": "\u06f6",
+   "shift": "\u00d7",
+   "altgr": "^"
+  },
+  {
+   "latin": "7",
+   "vk": "VK_7",
+   "scancode": 8,
+   "row": 0,
+   "col": 7,
+   "base": "\u06f7",
+   "shift": "\u00bb",
+   "altgr": "&"
+  },
+  {
+   "latin": "8",
+   "vk": "VK_8",
+   "scancode": 9,
+   "row": 0,
+   "col": 8,
+   "base": "\u06f8",
+   "shift": "\u00ab",
+   "altgr": "\u066d"
+  },
+  {
+   "latin": "9",
+   "vk": "VK_9",
+   "scancode": 10,
+   "row": 0,
+   "col": 9,
+   "base": "\u06f9",
+   "shift": ")",
+   "altgr": "\u2022"
+  },
+  {
+   "latin": "0",
+   "vk": "VK_0",
+   "scancode": 11,
+   "row": 0,
+   "col": 10,
+   "base": "\u06f0",
+   "shift": "(",
+   "altgr": "\u00b0"
+  },
+  {
+   "latin": "-",
+   "vk": "VK_OEM_MINUS",
+   "scancode": 12,
+   "row": 0,
+   "col": 11,
+   "base": "-",
+   "shift": "\u0640",
+   "altgr": "_"
+  },
+  {
+   "latin": "=",
+   "vk": "VK_OEM_PLUS",
+   "scancode": 13,
+   "row": 0,
+   "col": 12,
+   "base": "=",
+   "shift": "+",
+   "altgr": "\u00f7"
+  },
+  {
+   "latin": "q",
+   "vk": "VK_Q",
+   "scancode": 16,
+   "row": 1,
+   "col": 0,
+   "base": "\u0636",
+   "shift": "\u0652",
+   "altgr": "\u20ac"
+  },
+  {
+   "latin": "w",
+   "vk": "VK_W",
+   "scancode": 17,
+   "row": 1,
+   "col": 1,
+   "base": "\u0635",
+   "shift": "\u064c",
+   "altgr": "\u0671"
+  },
+  {
+   "latin": "e",
+   "vk": "VK_E",
+   "scancode": 18,
+   "row": 1,
+   "col": 2,
+   "base": "\u062b",
+   "shift": "\u064d",
+   "altgr": "\u0649"
+  },
+  {
+   "latin": "r",
+   "vk": "VK_R",
+   "scancode": 19,
+   "row": 1,
+   "col": 3,
+   "base": "\u0642",
+   "shift": "\u064b",
+   "altgr": "\u200e"
+  },
+  {
+   "latin": "t",
+   "vk": "VK_T",
+   "scancode": 20,
+   "row": 1,
+   "col": 4,
+   "base": "\u0641",
+   "shift": "\u064f",
+   "altgr": "\u200f"
+  },
+  {
+   "latin": "y",
+   "vk": "VK_Y",
+   "scancode": 21,
+   "row": 1,
+   "col": 5,
+   "base": "\u063a",
+   "shift": "\u0650",
+   "altgr": "\u0653"
+  },
+  {
+   "latin": "u",
+   "vk": "VK_U",
+   "scancode": 22,
+   "row": 1,
+   "col": 6,
+   "base": "\u0639",
+   "shift": "\u064e",
+   "altgr": "\u0659"
+  },
+  {
+   "latin": "i",
+   "vk": "VK_I",
+   "scancode": 23,
+   "row": 1,
+   "col": 7,
+   "base": "\u0647",
+   "shift": "\u0651",
+   "altgr": "\u0670"
+  },
+  {
+   "latin": "o",
+   "vk": "VK_O",
+   "scancode": 24,
+   "row": 1,
+   "col": 8,
+   "base": "\u062e",
+   "shift": "\u0681",
+   "altgr": "'"
+  },
+  {
+   "latin": "p",
+   "vk": "VK_P",
+   "scancode": 25,
+   "row": 1,
+   "col": 9,
+   "base": "\u062d",
+   "shift": "\u0685",
+   "altgr": "\""
+  },
+  {
+   "latin": "[",
+   "vk": "VK_OEM_4",
+   "scancode": 26,
+   "row": 1,
+   "col": 10,
+   "base": "\u062c",
+   "shift": "]",
+   "altgr": "}"
+  },
+  {
+   "latin": "]",
+   "vk": "VK_OEM_6",
+   "scancode": 27,
+   "row": 1,
+   "col": 11,
+   "base": "\u0686",
+   "shift": "[",
+   "altgr": "{"
+  },
+  {
+   "latin": "\\",
+   "vk": "VK_OEM_5",
+   "scancode": 43,
+   "row": 1,
+   "col": 12,
+   "base": "\\",
+   "shift": "*",
+   "altgr": "|"
+  },
+  {
+   "latin": "a",
+   "vk": "VK_A",
+   "scancode": 30,
+   "row": 2,
+   "col": 0,
+   "base": "\u0634",
+   "shift": "\u069a",
+   "altgr": ""
+  },
+  {
+   "latin": "s",
+   "vk": "VK_S",
+   "scancode": 31,
+   "row": 2,
+   "col": 1,
+   "base": "\u0633",
+   "shift": "\u06cd",
+   "altgr": ""
+  },
+  {
+   "latin": "d",
+   "vk": "VK_D",
+   "scancode": 32,
+   "row": 2,
+   "col": 2,
+   "base": "\u06cc",
+   "shift": "\u064a",
+   "altgr": "\u06d2"
+  },
+  {
+   "latin": "f",
+   "vk": "VK_F",
+   "scancode": 33,
+   "row": 2,
+   "col": 3,
+   "base": "\u0628",
+   "shift": "\u067e",
+   "altgr": "\u06ba"
+  },
+  {
+   "latin": "g",
+   "vk": "VK_G",
+   "scancode": 34,
+   "row": 2,
+   "col": 4,
+   "base": "\u0644",
+   "shift": "\u0623",
+   "altgr": "\u06b7"
+  },
+  {
+   "latin": "h",
+   "vk": "VK_H",
+   "scancode": 35,
+   "row": 2,
+   "col": 5,
+   "base": "\u0627",
+   "shift": "\u0622",
+   "altgr": "\u0625"
+  },
+  {
+   "latin": "j",
+   "vk": "VK_J",
+   "scancode": 36,
+   "row": 2,
+   "col": 6,
+   "base": "\u062a",
+   "shift": "\u067c",
+   "altgr": "\u0679"
+  },
+  {
+   "latin": "k",
+   "vk": "VK_K",
+   "scancode": 37,
+   "row": 2,
+   "col": 7,
+   "base": "\u0646",
+   "shift": "\u06bc",
+   "altgr": ">"
+  },
+  {
+   "latin": "l",
+   "vk": "VK_L",
+   "scancode": 38,
+   "row": 2,
+   "col": 8,
+   "base": "\u0645",
+   "shift": "\u0629",
+   "altgr": "<"
+  },
+  {
+   "latin": ";",
+   "vk": "VK_OEM_1",
+   "scancode": 39,
+   "row": 2,
+   "col": 9,
+   "base": "\u06a9",
+   "shift": ":",
+   "altgr": "\u0643"
+  },
+  {
+   "latin": "'",
+   "vk": "VK_OEM_7",
+   "scancode": 40,
+   "row": 2,
+   "col": 10,
+   "base": "\u06ab",
+   "shift": "\u061b",
+   "altgr": "\u06af"
+  },
+  {
+   "latin": "z",
+   "vk": "VK_Z",
+   "scancode": 44,
+   "row": 3,
+   "col": 0,
+   "base": "\u0626",
+   "shift": "\u0638",
+   "altgr": "?"
+  },
+  {
+   "latin": "x",
+   "vk": "VK_X",
+   "scancode": 45,
+   "row": 3,
+   "col": 1,
+   "base": "\u06d0",
+   "shift": "\u0637",
+   "altgr": ";"
+  },
+  {
+   "latin": "c",
+   "vk": "VK_C",
+   "scancode": 46,
+   "row": 3,
+   "col": 2,
+   "base": "\u0632",
+   "shift": "\u0698",
+   "altgr": ""
+  },
+  {
+   "latin": "v",
+   "vk": "VK_V",
+   "scancode": 47,
+   "row": 3,
+   "col": 3,
+   "base": "\u0631",
+   "shift": "\u0621",
+   "altgr": ""
+  },
+  {
+   "latin": "b",
+   "vk": "VK_B",
+   "scancode": 48,
+   "row": 3,
+   "col": 4,
+   "base": "\u0630",
+   "shift": "\u200c",
+   "altgr": ""
+  },
+  {
+   "latin": "n",
+   "vk": "VK_N",
+   "scancode": 49,
+   "row": 3,
+   "col": 5,
+   "base": "\u062f",
+   "shift": "\u0689",
+   "altgr": "\u0688"
+  },
+  {
+   "latin": "m",
+   "vk": "VK_M",
+   "scancode": 50,
+   "row": 3,
+   "col": 6,
+   "base": "\u0693",
+   "shift": "\u0624",
+   "altgr": "\u0691"
+  },
+  {
+   "latin": ",",
+   "vk": "VK_OEM_COMMA",
+   "scancode": 51,
+   "row": 3,
+   "col": 7,
+   "base": "\u0648",
+   "shift": "\u060c",
+   "altgr": ","
+  },
+  {
+   "latin": ".",
+   "vk": "VK_OEM_PERIOD",
+   "scancode": 52,
+   "row": 3,
+   "col": 8,
+   "base": "\u0696",
+   "shift": ".",
+   "altgr": "\u06c7"
+  },
+  {
+   "latin": "/",
+   "vk": "VK_OEM_2",
+   "scancode": 53,
+   "row": 3,
+   "col": 9,
+   "base": "/",
+   "shift": "\u061f",
+   "altgr": "\u06c9"
+  }
+ ]
+}

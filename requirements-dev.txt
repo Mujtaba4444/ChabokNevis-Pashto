@@ -1,0 +1,4 @@
+# needed to test and package, not to run
+pytest>=7.0
+pyinstaller>=6.0
+pillow>=10.0   # only for tools/make_icon.py

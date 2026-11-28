@@ -1,0 +1,336 @@
+[
+ {
+  "id": "L1-01",
+  "level": 1,
+  "title": "Home position: index fingers",
+  "intro": "Rest your left index finger on F (ب) and your right index finger on J (ت). Look at the screen, not at the keys. Use a thumb for the space bar.",
+  "status": "draft",
+  "drill": "بت",
+  "length": 50,
+  "new": "بت"
+ },
+ {
+  "id": "L1-02",
+  "level": 1,
+  "title": "Index fingers reach further",
+  "intro": "Your index fingers also reach G (ل) and H (ا). Return to the home position after each key.",
+  "status": "draft",
+  "drill": "بتلا",
+  "length": 60,
+  "new": "لا"
+ },
+ {
+  "id": "L1-03",
+  "level": 1,
+  "title": "Middle and ring fingers",
+  "intro": "Left ring finger: S (س). Right middle finger: K (ن). Right ring finger: L (م).",
+  "status": "draft",
+  "drill": "بتلاسنم",
+  "length": 70,
+  "new": "سنم"
+ },
+ {
+  "id": "L1-04",
+  "level": 1,
+  "title": "Little fingers",
+  "intro": "Left little finger: A (ش). Right little finger: ; (ک) and ' (ګ).",
+  "status": "draft",
+  "drill": "بتلاسنمشکګ",
+  "length": 80,
+  "new": "شکګ"
+ },
+ {
+  "id": "L1-05",
+  "level": 1,
+  "title": "The yeh key",
+  "intro": "The left middle finger presses D. D types ی; hold Shift (with your right little finger) to type ي. Both letters exist on this keyboard.",
+  "status": "draft",
+  "drill": "بتلاسنمشکګیي",
+  "length": 80,
+  "new": "یي"
+ },
+ {
+  "id": "L1-06",
+  "level": 1,
+  "title": "Top row: left hand",
+  "intro": "Reach up from the home row: ض ص ث ق ف (Q W E R T). Come back to the home row after every key.",
+  "status": "draft",
+  "drill": "بتلاسنمشکګیيضصثقف",
+  "length": 90,
+  "new": "ضصثقف"
+ },
+ {
+  "id": "L1-07",
+  "level": 1,
+  "title": "Top row: right hand",
+  "intro": "Right hand: غ ع ه خ ح (Y U I O P) and ج چ (the [ and ] keys).",
+  "status": "draft",
+  "drill": "بتلاسنمشکګیيضصثقفغعهخحجچ",
+  "length": 100,
+  "new": "غعهخحجچ"
+ },
+ {
+  "id": "L1-08",
+  "level": 1,
+  "title": "Bottom row: left hand",
+  "intro": "Reach down: ئ ې ز ر ذ (Z X C V B). ئ and ې are Pashto-specific letters.",
+  "status": "draft",
+  "drill": "بتلاسنمشکګئېزرذ",
+  "length": 90,
+  "new": "ئېزرذ"
+ },
+ {
+  "id": "L1-09",
+  "level": 1,
+  "title": "Bottom row: right hand",
+  "intro": "Right hand: د ړ و ږ (N M , .). ړ and ږ are Pashto-specific letters.",
+  "status": "draft",
+  "drill": "بتلاسنمشکګدړوږ",
+  "length": 90,
+  "new": "دړوږ"
+ },
+ {
+  "id": "L1-10",
+  "level": 1,
+  "title": "Shift letters: ښ ټ ڼ",
+  "intro": "Hold Shift with the little finger of the opposite hand: Shift+A (ښ), Shift+J (ټ), Shift+K (ڼ).",
+  "status": "draft",
+  "drill": "ښټڼبتلاسنمشکګ",
+  "length": 90,
+  "new": "ښټڼ"
+ },
+ {
+  "id": "L1-11",
+  "level": 1,
+  "title": "Shift letters: ډ ځ څ",
+  "intro": "Shift+N (ډ), Shift+O (ځ), Shift+P (څ).",
+  "status": "draft",
+  "drill": "ډځڅبتلاسنمشکګ",
+  "length": 90,
+  "new": "ډځڅ"
+ },
+ {
+  "id": "L1-12",
+  "level": 1,
+  "title": "Shift letters: ۍ ؤ پ ژ",
+  "intro": "Shift+S (ۍ), Shift+M (ؤ), Shift+F (پ), Shift+C (ژ).",
+  "status": "draft",
+  "drill": "ۍؤپژبتلاسنمشکګ",
+  "length": 90,
+  "new": "ۍؤپژ"
+ },
+ {
+  "id": "L1-13",
+  "level": 1,
+  "title": "Review: all Pashto-specific letters",
+  "intro": "Mix all thirteen Pashto-specific letters: ټ ډ ړ ږ ښ ګ ڼ څ ځ ۍ ې ئ ؤ.",
+  "status": "draft",
+  "drill": "ټډړږښګڼڅځۍېئؤ",
+  "length": 120
+ },
+ {
+  "id": "L1-14",
+  "level": 1,
+  "title": "Simple words",
+  "intro": "Your first Pashto words. Use a thumb for the space bar between words.",
+  "status": "draft",
+  "text": "کور لاس سر نان ګل غر ماشوم مور پلار ورور ښه ډېر ښار وخت ټول ژبه لمر ورځ شپه نوم کال ډوډۍ سپوږمۍ"
+ },
+ {
+  "id": "L2-01",
+  "level": 2,
+  "title": "Arabic-origin letters (Shift)",
+  "intro": "Shift+Z (ظ), Shift+X (ط), Shift+V (ء), Shift+G (أ), Shift+H (آ), Shift+L (ة).",
+  "status": "draft",
+  "drill": "ظطءأآةبتلاسنمشکګ",
+  "length": 90,
+  "new": "ظطءأآة"
+ },
+ {
+  "id": "L2-02",
+  "level": 2,
+  "title": "Letter combinations",
+  "intro": "Common combinations of Pashto letters.",
+  "status": "draft",
+  "text": "ښه ښو ښا ځه څه څو ډا ډو ړه ږو ټو ټا ڼه ېږ ئې ۍ ځي څنګه ډېره پښه ټول ګړ"
+ },
+ {
+  "id": "L2-03",
+  "level": 2,
+  "title": "Common words",
+  "intro": "Everyday vocabulary.",
+  "status": "draft",
+  "text": "پښتو کتاب ښوونځی ښوونکی ملګری کوچنی هیواد ژبه زده کړه ټولګی لیکوال کیسه سهار ماښام نن پرون سبا مننه مهرباني افغانستان کابل کندهار"
+ },
+ {
+  "id": "L2-04",
+  "level": 2,
+  "title": "Greetings and expressions",
+  "intro": "Greetings and polite phrases.",
+  "status": "draft",
+  "text": "ښه راغلاست ډېره مننه مهرباني وکړئ د خدای په امان څنګه یاست زه ښه یم"
+ },
+ {
+  "id": "L2-05",
+  "level": 2,
+  "title": "Short sentences",
+  "intro": "Short sentences ending with a full stop. The full stop is Shift+. (period key).",
+  "status": "draft",
+  "text": "زه پښتو زده کوم. دا زما کور دی. زما نوم احمد دی. هغه ښوونکی دی. پښتو زموږ ژبه ده. افغانستان زموږ هیواد دی."
+ },
+ {
+  "id": "L2-06",
+  "level": 2,
+  "title": "Punctuation",
+  "intro": "؟ (Shift+/), ، (Shift+comma), ؛ (Shift+'), « » (Shift+8, Shift+7), ! (Shift+1), ؋ (Shift+4), ٪ (Shift+5).",
+  "status": "draft",
+  "text": "ستاسو نوم څه دی؟ زما نوم احمد دی. موږ لولو، لیکو او ټایپ کوو؛ ټول ښه دي. «ښه راغلاست!» قیمت ۵۰ ؋ دی. دقت ۹۰٪ دی."
+ },
+ {
+  "id": "L2-07",
+  "level": 2,
+  "title": "Numbers",
+  "intro": "Pashto digits are on the number row (1-0). Keep your fingers on the home row between presses.",
+  "status": "draft",
+  "drill": "۱۲۳۴۵۶۷۸۹۰",
+  "length": 80
+ },
+ {
+  "id": "L2-08",
+  "level": 2,
+  "title": "Sentences with numbers",
+  "intro": "Sentences that contain digits.",
+  "status": "draft",
+  "text": "زه ۲۵ کلن یم. دا ۱۰ کتابونه دي. ښوونځی په ۸ بجو پیلېږي."
+ },
+ {
+  "id": "L3-01",
+  "level": 3,
+  "title": "Longer sentences",
+  "intro": "Longer, flowing sentences.",
+  "status": "draft",
+  "text": "ماشومان هره ورځ ښوونځي ته ځي. زموږ ښوونکی ډېر مهربانه دی. پلار مې په سهار کې کار ته ځي. مور مې په کور کې ډوډۍ پخوي."
+ },
+ {
+  "id": "L3-02",
+  "level": 3,
+  "title": "Paragraph 1: language",
+  "intro": "Type the whole paragraph. Keep a steady rhythm.",
+  "status": "draft",
+  "text": "پښتو د افغانستان یوه مهمه ژبه ده. ډېر خلک په دې ژبه خبرې کوي. زده کړه د هر انسان لپاره اړینه ده."
+ },
+ {
+  "id": "L3-03",
+  "level": 3,
+  "title": "Paragraph 2: school",
+  "intro": "Type the whole paragraph. Keep a steady rhythm.",
+  "status": "draft",
+  "text": "سهار وختي زه له خوبه پاڅېږم او ښوونځي ته ځم. زما ملګري هم راسره وي. موږ په ټولګي کې لوست کوو او خوشاله یو."
+ },
+ {
+  "id": "L3-04",
+  "level": 3,
+  "title": "Paragraph 3: typing",
+  "intro": "Type the whole paragraph. Accuracy first, then speed.",
+  "status": "draft",
+  "text": "ټایپ کول یو ګټور مهارت دی. که هره ورځ لږ تمرین وکړئ، ستاسو چټکتیا او دقت ښه کېږي. لومړی دقت مهم دی، بیا چټکتیا."
+ },
+ {
+  "id": "L3-05",
+  "level": 3,
+  "title": "Accuracy challenge",
+  "intro": "Strict mode: every Pashto-specific letter must be exactly right. You need at least 95% accuracy.",
+  "status": "draft",
+  "drill": "ټډړږښګڼڅځۍېئؤ",
+  "length": 110,
+  "strict": true,
+  "pass_accuracy": 95
+ },
+ {
+  "id": "L3-06",
+  "level": 3,
+  "title": "Speed challenge",
+  "intro": "Type the paragraph at 20 words per minute or faster with at least 90% accuracy.",
+  "status": "draft",
+  "text": "ټایپ کول یو ګټور مهارت دی. که هره ورځ لږ تمرین وکړئ، ستاسو چټکتیا او دقت ښه کېږي. لومړی دقت مهم دی، بیا چټکتیا.",
+  "pass_accuracy": 90,
+  "target_wpm": 20
+ },
+    {
+      "id": "L4-01",
+      "level": 4,
+      "title": "Literature: Pashto Poetry",
+      "intro": "Classic Pashto poetry verses. Focus on accuracy and rhythm.",
+      "status": "draft",
+      "text": "په کابل کې ښه کوي په 칩کۍ کې تږي غږ کوي چې ډیته نښئ تګ ښه کوي"
+    },
+    {
+      "id": "L4-02",
+      "level": 4,
+      "title": "Formal Writing: Official Letters",
+      "intro": "Formal correspondence language and structure.",
+      "status": "draft",
+      "text": "په نامه کې رسمي ژبه کارول کیږي. ټول معلومات په توګه درست وکړئ. سترګې یې ښه نښه ترلاسه کړئ."
+    },
+    {
+      "id": "L4-03",
+      "level": 4,
+      "title": "Technical Text: Computing Terms",
+      "intro": "Modern technology and computing vocabulary in Pashto.",
+      "status": "draft",
+      "text": "کمپیوټر د نوي تکنالوژي يو برخه ده. سافټویر، هېډویر، انټرنيټ او بروگرامونه د هر کار لپاره اړینه دي."
+    },
+    {
+      "id": "L4-04",
+      "level": 4,
+      "title": "News Style: Current Events",
+      "intro": "News reporting language and style.",
+      "status": "draft",
+      "text": "ورځني خبري د ټولګي په توګه مهم دي. خبريوال وروسته خبرونه راټول کوي. د خبريوال دقت مهمه ده."
+    },
+    {
+      "id": "L4-05",
+      "level": 4,
+      "title": "Advanced Punctuation & Formatting",
+      "intro": "Complex punctuation and document formatting.",
+      "status": "draft",
+      "text": "پښتو ټکي توري په توګه مهم دي: ؟ ! ، ؛ : ( ) « » - _. د دغو نکي په توګه درست کارول مهارت وي."
+    },
+    {
+      "id": "L4-06",
+      "level": 4,
+      "title": "Long Form: Essay Writing",
+      "intro": "Type a complete essay with proper structure.",
+      "status": "draft",
+      "text": "د زده کړې مهميت دي چې يو انسان په خپله ژباته کې په توګه خپل احساسونه او افکار وړاندې کړي. ښوونځی، پوھنتون او د نوي تمهینو کارل په خپله ځای پراختیا لري. هر يو انسان بايد په هر ورځ کې نوې لوي پوهه کړي، تا چې خپل ځان پرمختل کړي او لهښه ښه کار وکړه."
+    },
+    {
+      "id": "L4-07",
+      "level": 4,
+      "title": "Mixed Text: Advanced Mastery",
+      "intro": "Combine all Pashto letters, numbers, punctuation, and complex text.",
+      "status": "draft",
+      "text": "په ۲۰۲۴ کال کې، ډېر انسانان کمپیوټر کارول کوو. د انټرنيټ د پراختیا سره، پښتو ژبه هم په نوي ډولونه پراخته شته. لیکلو، ټایپ کول، او د متنونو په توګه کارول مهارتونه دي چې هر يو باید يوازي کړي. په خپله خپله نښو کې، د توګو ښه کارول ځان پرمختګ لاس پر پورته کوي."
+    },
+    {
+      "id": "L4-08",
+      "level": 4,
+      "title": "Accuracy Mastery: Strict Mode",
+      "intro": "Strict mode: every Pashto-specific letter must be exactly right. You need at least 98% accuracy.",
+      "status": "draft",
+      "drill": "ټډړږښګڼڅځۍېئؤټډړږښګڼڅځۍېئؤ",
+      "length": 120,
+      "strict": true,
+      "pass_accuracy": 98
+    },
+    {
+      "id": "L4-09",
+      "level": 4,
+      "title": "Speed Mastery: Professional Pace",
+      "intro": "Type the paragraph at 30 words per minute or faster with at least 95% accuracy.",
+      "status": "draft",
+      "text": "د نوي تمهینو په توګه کارول، لیکلو، او د ډیجټل متنونو په توګه کارول پوهه ته اړه لري. هر يو انسان بايد د خپله ژبه په توګه ښه کارول مهارت ولرئ.",
+      "pass_accuracy": 95,
+      "target_wpm": 30
+    }
+  ]
