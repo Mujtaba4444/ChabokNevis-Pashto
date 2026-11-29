@@ -17,6 +17,7 @@ LIGHT = dict(
     error_bg="#FAE3E3",     # Light red tint behind incorrect characters
     cur_bg="#FDF2D4",       # Soft gold highlight on the current character
     key="#FFFFFF",          # Keycaps
+    stat_value="#0D2746",   # StatCard values (navy in light)
 )
 
 DARK = dict(
@@ -36,6 +37,7 @@ DARK = dict(
     error_bg="#3A1B1B",     # Dark red tint behind incorrect characters
     cur_bg="#2C2412",       # Dark gold highlight on the current character
     key="#1A1F2D",          # Dark keycaps
+    stat_value="#F2B705",   # StatCard values (gold in dark)
 )
 
 _current = LIGHT
@@ -62,7 +64,7 @@ QPushButton#nav:checked { background: #F2B705; color: #0D2746; font-weight: 600;
 QLabel#pageTitle { font-size: 26px; font-weight: 700; background: transparent; }
 QLabel#sectionTitle { font-size: 16px; font-weight: 600; background: transparent; }
 QLabel#muted { color: $muted; background: transparent; }
-QLabel#cardValue { font-size: 26px; font-weight: 700; color: $primary; background: transparent; }
+QLabel#cardValue { font-size: 26px; font-weight: 700; color: $stat_value; background: transparent; }
 QLabel { background: transparent; }
 QFrame#card { background: $card; border: 1px solid $border; border-radius: 12px; }
 QPushButton { background: $card; border: 1px solid $border; border-radius: 8px; padding: 8px 16px; }
