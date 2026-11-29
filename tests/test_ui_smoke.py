@@ -348,7 +348,7 @@ def test_settings_controls_change_settings_and_the_application_follows():
     win, ctx = _fresh()
     ctrl, app = win.pages["settings"].controls, QApplication.instance()
     _choose(ctrl["theme"], "dark")
-    assert ctx.settings.get("theme") == "dark" and "#0E1424" in app.stylesheet
+    assert ctx.settings.get("theme") == "dark" and "#0D160F" in app.stylesheet
     ctrl["font_size"].setValue(30)
     assert ctx.settings.get("font_size") == 30
     ctrl["font_size"].setValue(30)

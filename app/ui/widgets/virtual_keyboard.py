@@ -79,7 +79,7 @@ class VirtualKeyboard(QWidget):
         if key is self._flash:
             return QColor(c["success"] if self._flash_ok else c["error"])
         if key is self._target or key.scancode in self._down:
-            return QColor(c["secondary"])
+            return QColor("#F2B705")  # Golden yellow for active/selected key
         dark = c["name"] == "dark"
         return QColor.fromHslF(_HUES.get(key.finger, 0.0), 0.35 if dark else 0.55, 0.30 if dark else 0.88)
 
@@ -142,11 +142,13 @@ class VirtualKeyboard(QWidget):
         # keyboard case
         case = QRectF(x0 - 0.35 * u, y0 - 0.3 * u, 15.7 * u, 5.65 * u)
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(0, 0, 0, 110 if dark else 70))
+        # Shadow color using theme
+        shadow_alpha = 110 if dark else 70
+        p.setBrush(QColor(0, 0, 0, shadow_alpha))
         p.drawRoundedRect(case.translated(0.1 * u, 0.4 * u), 0.5 * u, 0.5 * u)
         cg = QLinearGradient(case.topLeft(), case.bottomLeft())
-        cg.setColorAt(0, QColor("#2A3556") if dark else QColor("#D5DBE7"))
-        cg.setColorAt(1, QColor("#0B1020") if dark else QColor("#AEB8CC"))
+        cg.setColorAt(0, QColor(c["sidebar"]) if dark else QColor(c["border"]))
+        cg.setColorAt(1, QColor(c["bg"]) if dark else QColor(c["muted"]))
         p.setBrush(cg)
         p.setPen(QPen(QColor(c["border"]), 1.5))
         p.drawRoundedRect(case, 0.5 * u, 0.5 * u)
@@ -159,11 +161,13 @@ class VirtualKeyboard(QWidget):
 
         def special(x, row, wd, text, active=False, scs=()):
             held = any(sc in self._down for sc in scs)           # this modifier is held on the physical keyboard
-            base = QColor(c["secondary"]) if (active or held) else neutral
+            base = QColor("#F2B705") if (active or held) else neutral
             top = self._cap(p, rect(x, row, wd), base, c, u, pressed=held, glow=active)
             f = QFont(self.font()); f.setPixelSize(max(8, int(u * 0.22)))
             p.setFont(f)
-            p.setPen(QColor("#06201C") if (active or held) else QColor(c["muted"]))
+            # Active/held keys use primary brand color, inactive use muted
+            active_color = QColor("#FFFFFF")  # white text on active keycaps for both themes
+            p.setPen(active_color if (active or held) else QColor(c["muted"]))
             p.drawText(top, Qt.AlignCenter, text)
 
         altgr_active = has_key and self._state == "altgr"
@@ -178,12 +182,14 @@ class VirtualKeyboard(QWidget):
         big, small = QFont(self.font()), QFont(self.font())
         big.setPixelSize(max(10, int(u * 0.42))); big.setBold(True)
         small.setPixelSize(max(7, int(u * 0.2)))
+        # Active key text uses brand primary, inactive uses text color
+        active_ink = QColor(c["primary"]).lighter(120) if dark else QColor(c["primary"]).darker(150)
         for k in self.layout_obj.keys:
             r = rect(_ROW_OFFSET[k.row] + k.col, k.row)
             held = k.scancode in self._down
             active = k is self._target or k is self._flash or held
             top = self._cap(p, r, self._fill(k, c), c, u, pressed=(k is self._flash or held), glow=(k is self._target))
-            ink = QColor("#06201C") if active else QColor(c["text"])
+            ink = active_ink if active else QColor(c["text"])
             if k.base:
                 p.setFont(small if k.base in _NAMES else big); p.setPen(ink)
                 p.drawText(top, Qt.AlignCenter, _label(k.base))
@@ -232,10 +238,16 @@ class VirtualKeyboard(QWidget):
         img.fill(Qt.transparent)
         ip = QPainter(img)
         ip.setRenderHint(QPainter.Antialiasing)
-        top_c, bot_c = ((176, 128, 126), (140, 96, 100)) if dark else ((190, 138, 118), (156, 108, 96))
+        # Use natural skin-tone colors for hand illustration
+        if dark:
+            top_c = QColor("#B0958E")  # warm brownish skin tone for dark theme
+            bot_c = QColor("#8A6B65")  # deeper warm brown for dark theme
+        else:
+            top_c = QColor("#F0C8B0")  # light natural skin tone for light theme
+            bot_c = QColor("#C69C8B")  # warm tan for light theme
         skin = QLinearGradient(0, y0 + 2.2 * u, 0, y0 + 8.6 * u)
-        skin.setColorAt(0.0, QColor(*top_c))
-        skin.setColorAt(1.0, QColor(*bot_c))
+        skin.setColorAt(0.0, top_c)
+        skin.setColorAt(1.0, bot_c)
         ip.setPen(Qt.NoPen)
         ip.setBrush(skin)
         fingers = []
@@ -245,13 +257,14 @@ class VirtualKeyboard(QWidget):
                 fp = self._qpath(finger_cmds(fid, base, tip, wd), u)
                 ip.drawPath(fp)
                 fingers.append((fid, fp, base, tip))
-        ip.setCompositionMode(QPainter.CompositionMode_SourceAtop)           # blue glow only on the active finger
+        ip.setCompositionMode(QPainter.CompositionMode_SourceAtop)           # golden-yellow glow only on the active finger
         for fid, fp, base, tip in fingers:
             if fid == main_fid:
                 glow = QLinearGradient(QPointF(x0 + tip[0] * u, y0 + tip[1] * u), QPointF(x0 + base[0] * u, y0 + base[1] * u))
-                glow.setColorAt(0.0, QColor(46, 142, 230, 245))
-                glow.setColorAt(0.65, QColor(46, 142, 230, 120))
-                glow.setColorAt(1.0, QColor(46, 142, 230, 0))
+                # Natural gold accent color, not brand navy
+                glow.setColorAt(0.0, QColor("#E8A838"))   # warm gold highlight
+                glow.setColorAt(0.65, QColor("#D49725"))   # deeper gold
+                glow.setColorAt(1.0, QColor("#B57510"))   # rich gold
                 ip.setBrush(glow)
                 ip.drawPath(fp)
         ip.setCompositionMode(QPainter.CompositionMode_DestinationIn)        # fade out toward the bottom edge
@@ -263,7 +276,7 @@ class VirtualKeyboard(QWidget):
         ip.setCompositionMode(QPainter.CompositionMode_SourceOver)
         for fid, fp, base, tip in fingers:                                   # Shift finger: dashed outline
             if fid == shift_fid:
-                pen = QPen(QColor(46, 142, 230, 220), 2.2)
+                pen = QPen(QColor("#E8A838"), 2.2)   # natural gold accent, not brand navy
                 pen.setStyle(Qt.DashLine)
                 ip.setPen(pen)
                 ip.setBrush(Qt.NoBrush)
