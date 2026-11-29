@@ -43,7 +43,7 @@ class VirtualKeyboard(QWidget):
         self._flash = None
         self._flash_ok = True
         self._ox = self._oy = 0.0
-        self.setMinimumHeight(200)
+        self.setMinimumHeight(250)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
     def set_layout(self, layout):
@@ -132,15 +132,15 @@ class VirtualKeyboard(QWidget):
         w, h = self.width(), self.height()
         p.setTransform(QTransform(*perspective_matrix(w, h)))   # tilt back: far side smaller
 
-        u = min(w / 15.6, h / 8.8)
-        x0, y0 = (w - 15 * u) / 2, (h - 8.6 * u) / 2 + 0.2 * u
-        gap = max(2.0, u * 0.06)
+        u = min(w / 14.2, h / 6.5)
+        x0, y0 = (w - 14 * u) / 2, (h - 6.2 * u) / 2 + 0.1 * u
+        gap = max(2.0, u * 0.05)
 
         def rect(x, row, wd=1.0):
             return QRectF(x0 + x * u + gap / 2, y0 + row * u + gap / 2, wd * u - gap, u - gap)
 
         # keyboard case
-        case = QRectF(x0 - 0.35 * u, y0 - 0.3 * u, 15.7 * u, 5.65 * u)
+        case = QRectF(x0 - 0.35 * u, y0 - 0.3 * u, 14.7 * u, 5.2 * u)
         p.setPen(Qt.NoPen)
         # Shadow color using theme
         shadow_alpha = 110 if dark else 70
@@ -245,7 +245,7 @@ class VirtualKeyboard(QWidget):
         else:
             top_c = QColor("#F0C8B0")  # light natural skin tone for light theme
             bot_c = QColor("#C69C8B")  # warm tan for light theme
-        skin = QLinearGradient(0, y0 + 2.2 * u, 0, y0 + 8.6 * u)
+        skin = QLinearGradient(0, y0 + 1.2 * u, 0, y0 + 6.5 * u)
         skin.setColorAt(0.0, top_c)
         skin.setColorAt(1.0, bot_c)
         ip.setPen(Qt.NoPen)
@@ -268,7 +268,7 @@ class VirtualKeyboard(QWidget):
                 ip.setBrush(glow)
                 ip.drawPath(fp)
         ip.setCompositionMode(QPainter.CompositionMode_DestinationIn)        # fade out toward the bottom edge
-        fade = QLinearGradient(0, y0 + 5.8 * u, 0, y0 + 8.7 * u)
+        fade = QLinearGradient(0, y0 + 4.8 * u, 0, y0 + 6.5 * u)
         fade.setColorAt(0.0, QColor(255, 255, 255, 255))
         fade.setColorAt(1.0, QColor(255, 255, 255, 0))
         ip.setBrush(fade)

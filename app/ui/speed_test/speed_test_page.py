@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import (QButtonGroup, QHBoxLayout, QHeaderView, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QButtonGroup, QHBoxLayout, QPushButton, QVBoxLayout, QWidget)
 
 from ...core.constants import SPEED_TEST_DURATIONS
 from ...engine.statistics_engine import is_personal_best
@@ -35,30 +35,10 @@ class SpeedTestPage(QWidget):
         self.result.box.addWidget(self.result_lbl); self.result.box.addWidget(self.detail)
         self.result.hide()
         root.addWidget(self.result)
-        self.empty = tlabel("speed.no_results", "muted")
-        root.addWidget(self.empty)
-        self.table = QTableWidget(0, 7)
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.table.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.table.setMaximumHeight(150)
-        root.addWidget(self.table, 0)  # fixed height for table
         translator.watch(self._retranslate)
 
     def _retranslate(self):
-        self.table.setHorizontalHeaderLabels([tr(f"speed.col.{k}") for k in ("date", "duration", "wpm", "raw", "accuracy", "errors", "chars")])
         self._show_result()
-        self.refresh()
-
-    def refresh(self):
-        rows = self.ctx.progress.sessions.recent(10, "speed_test")
-        self.table.setRowCount(len(rows))
-        self.table.setVisible(bool(rows))
-        self.empty.setVisible(not rows)
-        for i, r in enumerate(rows):
-            vals = [r["created_at"][:16].replace("T", " "), fmt_duration(r["duration"]), f"{r['wpm']:.1f}", f"{r['raw_wpm']:.1f}",
-                    f"{r['accuracy']:.1f}%", str(r["incorrect_characters"]), str(r["total_characters"])]
-            for j, v in enumerate(vals):
-                self.table.setItem(i, j, QTableWidgetItem(translator.localize(v)))
 
     def start(self):
         secs = self.group.checkedId()
@@ -79,7 +59,6 @@ class SpeedTestPage(QWidget):
         self._last = res
         self._record = is_personal_best(res["wpm"], previous_best)
         self._show_result()
-        self.refresh()
 
     def _show_result(self):
         res = self._last
