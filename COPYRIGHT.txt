@@ -1,0 +1,13 @@
+# Copyright Notice
+
+Copyright (C) 2026 Mohammad Mujtaba Mohammadi. All rights reserved.
+
+ChabokNevis Pashto is proprietary software.
+
+The source code and associated materials in this repository are protected by copyright law.
+
+No license is granted to use, copy, modify, distribute, sublicense, or commercially exploit this software, in whole or in part, without prior written permission from the copyright holder.
+
+Viewing the source code on GitHub does not grant permission to reuse, modify, or redistribute it.
+
+For permission or licensing inquiries, please contact the copyright holder through the GitHub repository.
