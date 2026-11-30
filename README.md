@@ -1,59 +1,436 @@
-# PashtoType
+<div align="center">
 
-An offline desktop typing tutor for **Pashto** (Python + PySide6 + SQLite). It is an independent application,
-started from the architecture of PersianType 1.0 and then diverged: separate code, data folder, database,
-lessons, settings and executable. Changes here never affect PersianType and vice versa.
+# ChabokNevis Pashto (چابک‌نويس پښتو)
 
-**Status: version 0.9.0, release candidate (all 8 stages done).** What is left needs people and a Windows PC, see `docs/RELEASE_CHECKLIST.md`:
-native-speaker review of the Pashto text, running the Windows layout check, and testing the installed program.
-Details: `docs/SETTINGS.md`, `docs/PROGRESS.md`, `docs/CURRICULUM.md`, `docs/TEXT_ENGINE.md`, `docs/KEYBOARD_LAYOUT.md`. Pashto-first interface, the real Windows "Pashto (Afghanistan)" layout, the Pashto
-Unicode/typing engine (`docs/TEXT_ENGINE.md`) and a 28-lesson curriculum with practice texts (`docs/CURRICULUM.md`) are in.
-**All Pashto lessons and texts are drafts awaiting native-speaker review.** Check content with `python tools/lint_content.py`. Run `python tools/verify_windows_layout.py` once on Windows to confirm
-the layout against the operating system (see `docs/KEYBOARD_LAYOUT.md`).
-The Pashto interface text is a **draft awaiting native-speaker review** (also stated on the About page).
+**Offline Pashto Typing Tutor for Windows**
 
-## Separation from PersianType
-| | PashtoType |
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
+[![PySide6](https://img.shields.io/badge/PySide6-6.x-green.svg)](https://pypi.org/project/PySide6/)
+[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](https://microsoft.com/windows)
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](https://github.com/Mujtaba4444/ChabokNevis-Pashto/releases/latest)
+[![Offline](https://img.shields.io/badge/Internet-Not%20Required-success.svg)](#privacy)
+
+**Learn Pashto Typing. Improve Your Speed. Build Accuracy.**
+
+</div>
+
+---
+
+## Overview
+
+**ChabokNevis Pashto** (چابک‌نويس پښتو) is a free, offline desktop typing tutor designed to help users learn and improve their Pashto typing skills on Windows.
+
+Built with Python and PySide6, ChabokNevis provides a structured learning experience ranging from beginner to advanced typing exercises. It combines interactive lessons, free practice, timed speed tests, a virtual keyboard, real-time typing feedback, and progress tracking in one desktop application.
+
+The application supports three interface languages:
+
+- Pashto
+- Afghan Dari
+- English
+
+Pashto and Dari interfaces support right-to-left (RTL) text direction, while English uses left-to-right (LTR) layout.
+
+---
+
+## Download
+
+**Latest Release: v1.0.0**
+
+<div align="center">
+
+### [⬇️ Download ChabokNevis Pashto v1.0.0 — Windows Installer](https://github.com/Mujtaba4444/ChabokNevis-Pashto/releases/latest/download/ChabokNevis-Pashto-Setup-1.0.0.exe)
+
+[View All Releases](https://github.com/Mujtaba4444/ChabokNevis-Pashto/releases)
+
+</div>
+
+### System Requirements
+
+- Windows 10 or later.
+- 64-bit Windows operating system.
+- No separate Python installation required.
+
+**Installation:** Download `ChabokNevis-Pashto-Setup-1.0.0.exe`, run it, and follow the installation instructions.
+
+---
+
+## Key Features
+
+| Feature | Description |
 |---|---|
-| Name / taskbar id | `PashtoType` / `PashtoType.PashtoType` |
-| Data folder | `%APPDATA%\PashtoType\` |
-| Database | `%APPDATA%\PashtoType\pashtotype.db` (own schema, `PRAGMA user_version = 1`) |
-| Content | `content/pashto/` (lessons.json, pool.json), `content/layouts/` |
-| Executable | `dist/PashtoType/PashtoType.exe` via `packaging/pashtotype.spec` |
+| **Structured Lessons** | 37 typing lessons organized across four learning levels. |
+| **Free Practice** | Practice with characters, words, sentences, paragraphs, and other available text exercises. |
+| **Speed Tests** | Timed typing tests to measure typing speed and accuracy. |
+| **Virtual Keyboard** | Interactive on-screen keyboard with key highlighting and finger guidance. |
+| **Real-time Feedback** | Green indicates correct characters; red indicates incorrect characters. |
+| **Progress Tracking** | Track typing activity, performance, and learning progress. |
+| **Keyboard Sounds** | Mechanical keyboard sound effects with volume control. |
+| **Multilingual Interface** | Pashto, Afghan Dari, and English. |
+| **RTL Support** | Right-to-left interface support for Pashto and Dari. |
+| **Light & Dark Themes** | Switch between light and dark application themes. |
+| **Customizable Settings** | Configure application preferences and typing experience. |
+| **Fully Offline** | No internet connection required for normal application use. All user data is stored locally using SQLite. |
+| **No Advertisements** | A clean experience without advertisements. |
 
-## Run / test / package
+---
+
+## Screenshots
+
+Application screenshots will be added here.
+
+<!-- Add screenshots to the screenshots/ directory and uncomment these examples. -->
+
+<!--
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Learning Mode
+![Learning Mode](screenshots/learn.png)
+
+### Free Practice
+![Free Practice](screenshots/practice.png)
+
+### Speed Test
+![Speed Test](screenshots/speed-test.png)
+
+### Virtual Keyboard
+![Virtual Keyboard](screenshots/virtual-keyboard.png)
+
+### Statistics
+![Statistics](screenshots/statistics.png)
+
+### Settings — Light Theme
+![Light Theme](screenshots/settings-light.png)
+
+### Settings — Dark Theme
+![Dark Theme](screenshots/settings-dark.png)
+-->
+
+---
+
+## Learning System
+
+ChabokNevis Pashto includes 37 structured typing lessons organized into four learning levels.
+
+| Level | Lessons |
+|---|---:|
+| Level 1 | 14 |
+| Level 2 | 8 |
+| Level 3 | 6 |
+| Level 4 | 9 |
+| **Total** | **37** |
+
+The lessons provide a progressive learning path, helping users develop keyboard familiarity and improve their typing skills.
+
+---
+
+## Typing Modes
+
+### 1. Learning Mode
+
+Follow structured lessons and gradually improve your Pashto typing ability.
+
+### 2. Free Practice
+
+Practice typing using available exercise categories, including:
+
+- Characters
+- Words
+- Sentences
+- Paragraphs
+- Literature and other practice content
+
+### 3. Speed Test
+
+Measure your typing performance through timed typing tests.
+
+Speed tests help users evaluate their typing speed and accuracy and monitor their improvement over time.
+
+### 4. Virtual Keyboard
+
+Use the interactive on-screen keyboard to become familiar with the Pashto keyboard layout.
+
+The virtual keyboard provides visual key highlighting and finger guidance to support proper typing technique.
+
+---
+
+## Real-Time Typing Feedback
+
+ChabokNevis provides immediate visual feedback while typing:
+
+- **Green:** Correct characters.
+- **Red:** Incorrect characters.
+- **Highlight:** Current typing position.
+
+This helps users identify mistakes and improve typing accuracy.
+
+---
+
+## Keyboard Sound Effects
+
+The application includes mechanical keyboard sound effects to provide a more engaging typing experience.
+
+Users can adjust the sound volume through the application settings.
+
+---
+
+## Languages and Interface
+
+ChabokNevis Pashto supports three interface languages.
+
+| Language | Language Code | Layout Direction |
+|---|---|---|
+| Pashto | `ps` | RTL |
+| Afghan Dari | `fa_AF` | RTL |
+| English | `en` | LTR |
+
+The interface automatically adapts its text direction and layout according to the selected language.
+
+---
+
+## Themes and Customization
+
+ChabokNevis supports:
+
+- Light Theme
+- Dark Theme
+- Language selection
+- Application preferences
+- Typing experience settings
+- Keyboard sound volume control
+
+---
+
+## Privacy
+
+ChabokNevis Pashto is designed with offline functionality and local data storage.
+
+- No account or registration required.
+- No internet connection required for normal application use.
+- No advertisements.
+- User progress is stored locally.
+- Application data is stored using SQLite.
+- User progress and database files are preserved when the application is uninstalled.
+
+Your typing activity and progress remain on your computer.
+
+---
+
+## Technologies
+
+| Technology | Purpose |
+|---|---|
+| **Python** | Core programming language |
+| **PySide6** | Desktop graphical user interface |
+| **Qt 6** | UI framework |
+| **SQLite** | Local database |
+| **PyInstaller** | Windows application packaging |
+| **Inno Setup** | Windows installer creation |
+| **pytest** | Automated testing |
+
+---
+
+## Installation
+
+### Windows Installer (Recommended)
+
+1. Visit the [ChabokNevis Pashto Releases](https://github.com/Mujtaba4444/ChabokNevis-Pashto/releases) page.
+2. Download the latest Windows installer.
+3. Run the downloaded `.exe` file.
+4. Follow the installation instructions.
+5. Launch ChabokNevis Pashto from the Start Menu.
+
+No separate Python installation is required.
+
+### Windows SmartScreen Notice
+
+Windows SmartScreen may display a warning when running the installer because the application is not signed with a commercial code-signing certificate.
+
+If you downloaded the installer from the official ChabokNevis Pashto GitHub Releases page, verify the file name and source before proceeding.
+
+For a new application, this warning can occur because Windows has limited reputation information about the installer.
+
+---
+
+## Development
+
+### Prerequisites
+
+- Windows 10 or later (64-bit).
+- Python 3.10 or later.
+- Git.
+
+### Run from Source
+
+**1. Clone the repository:**
+
+```bash
+git clone https://github.com/Mujtaba4444/ChabokNevis-Pashto.git
+cd ChabokNevis-Pashto
 ```
-python -m venv .venv && .venv\Scripts\activate
-pip install -r requirements.txt -r requirements-dev.txt
+
+**2. Create a virtual environment:**
+
+```bash
+python -m venv .venv
+```
+
+**3. Activate the environment:**
+
+```powershell
+.venv\Scripts\activate
+```
+
+**4. Install dependencies:**
+
+```bash
+pip install -r requirements.txt
+```
+
+**5. Run the application:**
+
+```bash
 python main.py
-pytest
-packaging\build_windows.bat      # tests + content check + executable + portable zip (+ installer if Inno Setup is installed)
 ```
-The app opens maximized; F11 toggles full screen.
 
-## Roadmap
-1. Foundation, identity, database schema (done)
-2. Pashto-first interface (RTL) with English as secondary (done, text is a draft)
-3. Real Windows "Pashto (Afghanistan)" layout (KBDPASH), keyboard widget, scancode input, OS verification tool (done; OS check pending on Windows)
-4. Pashto typing engine and Unicode normalization (done)
-5. Curriculum (Beginner / Intermediate / Advanced) and content linter (done, drafts)
-6. Practice, speed tests, statistics (done)
-7. Settings and persistence (done)
-8. Full test pass and packaging (done; Windows build and manual checks pending)
+### Run Tests
 
-## Reuse map (what came from PersianType)
-Reused unchanged: database repositories, progress/settings services, statistics engine, themes, charts, common widgets,
-translator, hands/perspective drawing, dashboard/practice/speed/statistics/about/games pages.
-To be adapted: typing engine and normalizer (Stage 4), virtual keyboard and input path (Stage 3), learn page and settings (Stages 5, 7).
-To be rewritten: layout loader and layout data (Stage 3), all lessons and practice texts (Stage 5), Pashto UI strings (Stage 2).
+Execute the automated test suite:
 
-## Pashto content policy
-All Pashto text is marked `status: "draft"` until a native Pashto speaker has reviewed it.
+```powershell
+python -m pytest -q
+```
 
-## Languages and fonts
-* Settings -> Language (ژبه): **پښتو** (default) or **English**. The change applies instantly and is saved.
-* Interface texts: `app/i18n/locales/ps.json` and `en.json` (flat `"dotted.key": "text"`). Orthography used in `ps.json`:
-  yeh = ي, kaf = ک, gaf = ګ (checked by `tests/test_i18n.py`). Numbers are shown with Persian-style digits (۰-۹), ٫ and ٪.
-* Fonts: the app checks which installed font really contains every Pashto letter (`app/core/fonts.py`, `app/ui/fonts.py`) and uses
-  the first one from Vazirmatn, Noto Naskh Arabic, Noto Sans Arabic, Segoe UI, Tahoma, Arial. To guarantee the best look, put
-  Noto Naskh Arabic or Noto Sans Arabic (.ttf, OFL license) into `app/resources/fonts/`; they are loaded automatically.
+### Validate Lesson Content
+
+Run the content validation tool:
+
+```powershell
+python tools/lint_content.py
+```
+
+### Build for Windows
+
+The repository includes an automated Windows build script:
+
+```powershell
+packaging\build_windows.bat
+```
+
+The script runs project validation and builds the Windows application and installer when the required packaging tools are available.
+
+---
+
+## Project Structure
+
+```text
+ChabokNevis Pashto/
+│
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── app/
+│   ├── core/
+│   ├── database/
+│   ├── engine/
+│   │
+│   ├── i18n/
+│   │   └── locales/
+│   │       ├── en.json
+│   │       ├── fa_AF.json
+│   │       └── ps.json
+│   │
+│   ├── resources/
+│   │   ├── fonts/
+│   │   ├── icons/
+│   │   ├── images/
+│   │   └── sounds/
+│   │
+│   ├── services/
+│   └── ui/
+│
+├── content/
+│   └── pashto/
+│       └── lessons.json
+│
+├── packaging/
+│   ├── build_windows.bat
+│   ├── installer.iss
+│   └── pashtotype.spec
+│
+├── tests/
+│
+└── tools/
+    └── lint_content.py
+```
+
+---
+
+## Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+In particular, native Pashto speakers are encouraged to help review and improve lesson content, spelling, and typing exercises.
+
+### How to Contribute
+
+**1. Fork the repository.**
+
+**2. Create a feature branch:**
+
+```bash
+git checkout -b feature/your-feature
+```
+
+**3. Commit your changes:**
+
+```bash
+git commit -m "Describe your changes"
+```
+
+**4. Push your branch:**
+
+```bash
+git push origin feature/your-feature
+```
+
+**5. Open a Pull Request.**
+
+### Contribution Guidelines
+
+- Follow PEP 8 guidelines.
+- Use type hints where appropriate.
+- Add tests for new functionality.
+- Keep translations consistent across all three languages.
+- Preserve correct Pashto spelling and orthography.
+- Update documentation when adding new features.
+
+---
+
+## Developer
+
+**Mohammad Mujtaba Mohammadi**
+
+- GitHub: [@Mujtaba4444](https://github.com/Mujtaba4444)
+- Repository: [ChabokNevis Pashto](https://github.com/Mujtaba4444/ChabokNevis-Pashto)
+
+---
+
+## Acknowledgments
+
+- The Python community.
+- The Qt and PySide6 development teams.
+- The Pashto-speaking community.
+- Everyone contributing to Pashto language technology and digital education.
+
+---
+
+<div align="center">
+
+**Built with ❤️ for Pashto language learners.**
+
+**ChabokNevis Pashto — چابک‌نويس پښتو**
+
+</div>
