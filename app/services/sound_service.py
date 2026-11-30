@@ -1,12 +1,12 @@
-"""Lightweight typing feedback sound using wrong-character sounds - PySide6 QSoundEffect.
+"""Lightweight typing feedback sound using PySide6 QSoundEffect.
 
 Only one sound category is active: Wrong Character Sound.
 Users can select from 6 distinct sound options and adjust volume.
-Selection and volume are persisted in application settings.
 
-Uses QSoundEffect (not QMediaPlayer) to avoid unnecessary video codec
-initialization (AV1/H.264/HEVC) on Windows Media Foundation backend.
+Uses preloaded QSoundEffect instances for low-latency playback.
+Settings preview uses one persistent, dedicated QSoundEffect.
 """
+
 from __future__ import annotations
 
 import logging
@@ -19,9 +19,8 @@ from ..core.config import resource_path
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_VOLUME = 0.75  # 75% default volume
+DEFAULT_VOLUME = 0.75
 
-# Six distinct wrong-character sound options
 SOUND_NAMES = [
     "wrong_soft_beep",
     "wrong_classic_error",
@@ -33,30 +32,26 @@ SOUND_NAMES = [
 
 
 class SoundService(QObject):
-    """Plays a wrong-character sound when an incorrect keystroke is typed.
-
-    Uses preloaded QSoundEffect instances for reliable, low-latency playback
-    of short sound effects without initializing video codecs.
-    Preview uses a dedicated effect to avoid interrupting the active sound.
-    """
-
-    # Track all active preview effects to prevent garbage collection
-    _active_previews: list[QSoundEffect] = []
+    """Manages wrong-character typing sounds and Settings previews."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
+
         self._enabled = True
         self._sound_index = 0
         self._volume = DEFAULT_VOLUME
+        self._shutting_down = False
 
-        # Sound file paths (verified at load time)
+        # Sound file paths
         sounds_dir = resource_path("sounds")
+
         self._error_sound_paths: list[Path] = [
             sounds_dir / f"{name}.wav" for name in SOUND_NAMES
         ]
 
-        # Diagnostic: report missing audio files so they are not silently ignored
-        missing = [str(p) for p in self._error_sound_paths if not p.exists()]
+        # Report missing sound files
+        missing = [str(path) for path in self._error_sound_paths if not path.exists()]
+
         if missing:
             logger.warning(
                 "Sound files missing (%d of %d): %s",
@@ -65,126 +60,283 @@ class SoundService(QObject):
                 ", ".join(missing),
             )
 
-        # Create one QSoundEffect per sound for preloaded playback.
-        # Each effect has its own volume control.
+        # Preloaded typing sound effects
         self._effects: list[QSoundEffect] = []
         self._loaded: list[bool] = []
+        self._pending_plays: list[bool] = []
 
-        for path in self._error_sound_paths:
+        for index, path in enumerate(self._error_sound_paths):
+
             effect = QSoundEffect(self)
-            effect.setVolume(0.0)  # Start at 0 to preload silently
-            if path.exists():
-                effect.setSource(QUrl.fromLocalFile(str(path)))
-                loaded = effect.status() != QSoundEffect.Error
-            else:
-                loaded = False
+
+            effect.setVolume(self._volume)
+
             self._effects.append(effect)
-            self._loaded.append(loaded)
-            logger.debug("Sound %s: loaded=%s", path.name, loaded)
+            self._loaded.append(False)
+            self._pending_plays.append(False)
+
+            if path.exists():
+                effect.statusChanged.connect(
+                    lambda i=index: self._on_effect_status_changed(i)
+                )
+
+                effect.setSource(QUrl.fromLocalFile(str(path)))
+            else:
+                logger.warning(
+                    "Sound file not found: %s",
+                    path,
+                )
+
+        # Dedicated persistent Settings preview effect
+        self._preview_effect = QSoundEffect(self)
+
+        self._preview_pending = False
+
+        self._preview_effect.statusChanged.connect(self._on_preview_status_changed)
 
         logger.debug(
-            "SoundService initialized: %d effects loaded of %d",
-            sum(self._loaded),
-            len(self._loaded),
+            "SoundService initialized: %d effects of %d",
+            len(self._effects),
+            len(SOUND_NAMES),
         )
 
-    # ---- configuration -----------------------------------------------------
+    # ---------------------------------------------------------
+    # Configuration
+    # ---------------------------------------------------------
 
     def set_enabled(self, enabled: bool):
-        """Enable/disable wrong-character sound."""
+        """Enable or disable wrong-character sounds."""
         self._enabled = bool(enabled)
 
     def set_sound(self, index: int):
-        """Select which wrong-character sound to play (0-5). Clamp to valid range."""
-        if index is None:
-            index = 0
+        """Select the wrong-character sound."""
         try:
             index = int(index)
         except (ValueError, TypeError):
             index = 0
-        self._sound_index = max(0, min(len(SOUND_NAMES) - 1, index))
+
+        self._sound_index = max(
+            0,
+            min(len(SOUND_NAMES) - 1, index),
+        )
 
     def get_sound_index(self) -> int:
-        """Return the currently selected sound index (0-5)."""
         return self._sound_index
 
     def set_volume(self, volume: float):
-        """Set volume (0.0 to 1.0). Applied to all effects immediately."""
-        self._volume = max(0.0, min(1.0, float(volume)))
+        """Set the volume of all typing sound effects."""
+        try:
+            volume = float(volume)
+        except (ValueError, TypeError):
+            volume = DEFAULT_VOLUME
+
+        self._volume = max(0.0, min(1.0, volume))
+
         for effect in self._effects:
             effect.setVolume(self._volume)
 
     def get_volume(self) -> float:
-        """Get current volume level (0.0 to 1.0)."""
         return self._volume
 
     def is_enabled(self) -> bool:
         return self._enabled
 
-    # ---- playback ----------------------------------------------------------
+    # ---------------------------------------------------------
+    # Sound loading
+    # ---------------------------------------------------------
+
+    def _on_effect_status_changed(self, index: int):
+        """Handle loading status changes for typing sound effects."""
+
+        if self._shutting_down:
+            return
+
+        effect = self._effects[index]
+        status = effect.status()
+
+        if status == QSoundEffect.Ready:
+
+            self._loaded[index] = True
+
+            logger.debug(
+                "Sound ready: %s",
+                SOUND_NAMES[index],
+            )
+
+            # Play a sound requested while it was loading.
+            if self._pending_plays[index]:
+                self._pending_plays[index] = False
+
+                if self._enabled:
+                    effect.setVolume(self._volume)
+                    effect.play()
+
+        elif status == QSoundEffect.Error:
+
+            self._loaded[index] = False
+            self._pending_plays[index] = False
+
+            logger.error(
+                "Failed to load sound: %s",
+                SOUND_NAMES[index],
+            )
+
+    # ---------------------------------------------------------
+    # Normal typing playback
+    # ---------------------------------------------------------
 
     def play_error(self):
-        """Play the selected wrong-character sound.
+        """Play the selected wrong-character sound."""
 
-        Must be called on incorrect keystroke. Only plays if enabled
-        and the selected sound source is loaded.
-        """
-        if not self._enabled:
+        if self._shutting_down or not self._enabled:
             return
-        if not self._loaded[self._sound_index]:
+
+        index = self._sound_index
+        effect = self._effects[index]
+
+        status = effect.status()
+
+        if status == QSoundEffect.Ready:
+
+            effect.setVolume(self._volume)
+            effect.play()
+
+        elif status == QSoundEffect.Loading:
+
+            # Remember the request until loading finishes.
+            self._pending_plays[index] = True
+
+        else:
+
             logger.warning(
-                "Cannot play sound %d (%s): source not loaded",
-                self._sound_index,
-                SOUND_NAMES[self._sound_index],
+                "Cannot play sound %s: status=%s",
+                SOUND_NAMES[index],
+                status,
             )
-            return
 
-        effect = self._effects[self._sound_index]
-        effect.setVolume(self._volume)
-        effect.play()
+    # ---------------------------------------------------------
+    # Settings preview
+    # ---------------------------------------------------------
 
     def preview_sound(self, index: int, volume: float):
-        """Play the sound at `index` at `volume` for Settings preview.
+        """Preview a selected sound using a persistent effect."""
 
-        Creates a dedicated QSoundEffect that stays alive
-        via _active_previews list until playback completes.
-        """
-        index = max(0, min(len(SOUND_NAMES) - 1, index))
-        volume = max(0.0, min(1.0, volume))
-
-        path = self._error_sound_paths[index]
-        if not path.exists():
-            logger.warning(
-                "Cannot preview sound %d (%s): file not found",
-                index,
-                SOUND_NAMES[index],
-            )
+        if self._shutting_down:
             return
 
-        # Create a dedicated effect for preview
-        effect = QSoundEffect(self)
-        effect.setVolume(volume)
-        effect.setSource(QUrl.fromLocalFile(str(path)))
-
-        if effect.status() == QSoundEffect.Error:
-            logger.warning(
-                "Cannot preview sound %d (%s): invalid source",
-                index,
-                SOUND_NAMES[index],
-            )
+        try:
+            index = int(index)
+            volume = float(volume)
+        except (ValueError, TypeError):
+            logger.warning("Invalid preview parameters.")
             return
 
-        # Keep a reference until playback finishes
-        self._active_previews.append(effect)
-
-        def _cleanup():
-            if effect in self._active_previews:
-                self._active_previews.remove(effect)
-            effect.deleteLater()
-
-        effect.playingChanged.connect(
-            lambda playing: _cleanup() if not playing else None
+        index = max(
+            0,
+            min(len(SOUND_NAMES) - 1, index),
         )
 
-        effect.play()
-        logger.debug("Preview sound %d (%s) started", index, SOUND_NAMES[index])
+        volume = max(
+            0.0,
+            min(1.0, volume),
+        )
+
+        path = self._error_sound_paths[index]
+
+        if not path.exists():
+            logger.warning(
+                "Cannot preview sound: file not found: %s",
+                path,
+            )
+            return
+
+        effect = self._preview_effect
+
+        # Stop the previous preview.
+        effect.stop()
+
+        self._preview_pending = False
+
+        effect.setVolume(volume)
+
+        # Load the selected sound.
+        effect.setSource(QUrl.fromLocalFile(str(path)))
+
+        status = effect.status()
+
+        if status == QSoundEffect.Ready:
+
+            effect.play()
+
+            logger.debug(
+                "Preview started: %s",
+                SOUND_NAMES[index],
+            )
+
+        elif status == QSoundEffect.Loading:
+
+            self._preview_pending = True
+
+            logger.debug(
+                "Preview loading: %s",
+                SOUND_NAMES[index],
+            )
+
+        else:
+
+            logger.error(
+                "Preview failed: %s, status=%s",
+                SOUND_NAMES[index],
+                status,
+            )
+
+    def _on_preview_status_changed(self):
+        """Start preview when the selected sound finishes loading."""
+
+        if self._shutting_down:
+            return
+
+        if not self._preview_pending:
+            return
+
+        effect = self._preview_effect
+        status = effect.status()
+
+        if status == QSoundEffect.Ready:
+
+            self._preview_pending = False
+            effect.play()
+
+            logger.debug("Preview playback started.")
+
+        elif status == QSoundEffect.Error:
+
+            self._preview_pending = False
+
+            logger.error("Preview sound failed to load.")
+
+    # ---------------------------------------------------------
+    # Application shutdown
+    # ---------------------------------------------------------
+
+    def shutdown(self):
+        """Stop all playback safely during application shutdown."""
+
+        if self._shutting_down:
+            return
+
+        self._shutting_down = True
+
+        self._preview_pending = False
+
+        # Stop the preview effect.
+        self._preview_effect.stop()
+
+        # Stop all typing sound effects.
+        for index, effect in enumerate(self._effects):
+
+            self._pending_plays[index] = False
+
+            effect.stop()
+
+        logger.debug("SoundService shutdown completed.")

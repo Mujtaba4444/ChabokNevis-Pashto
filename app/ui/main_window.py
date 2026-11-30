@@ -50,7 +50,7 @@ class MainWindow(QMainWindow):
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(0)
 
-        side = QWidget(); side.setObjectName("sidebar"); side.setFixedWidth(220)
+        side = QWidget(); side.setObjectName("sidebar"); side.setFixedWidth(260)
         side.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Expanding)
         sl = QVBoxLayout(side)
         sl.setContentsMargins(0, 0, 0, 12)
@@ -126,5 +126,6 @@ class MainWindow(QMainWindow):
         for p in self.pages.values():
             if hasattr(p, "panel"):
                 p.panel.stop()
+        self.ctx.sound_service.shutdown()
         self.ctx.db.close()
         super().closeEvent(e)
