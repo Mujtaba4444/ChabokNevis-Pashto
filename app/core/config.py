@@ -23,6 +23,6 @@ def content_path(*parts: str) -> Path:
 
 def user_data_dir() -> Path:
     root = os.environ.get("APPDATA") or str(Path.home() / ".local" / "share")
-    path = Path(root) / APP_NAME
+    path = Path(root) / "PashtoType"
     path.mkdir(parents=True, exist_ok=True)
     return path

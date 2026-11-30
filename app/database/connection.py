@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 
-SCHEMA_VERSION = 2          # 2: TypingSessions.uncorrected_errors, DailyProgress.sessions
+SCHEMA_VERSION = 2  # 2: TypingSessions.uncorrected_errors, DailyProgress.sessions
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS Users(id INTEGER PRIMARY KEY, username TEXT NOT NULL, created_at TEXT NOT NULL);
@@ -34,21 +34,28 @@ class Database:
             self.conn.execute("PRAGMA journal_mode=WAL")
             self.conn.execute("PRAGMA synchronous=NORMAL")
             self.conn.executescript(SCHEMA)
-            self._upgrade()                                          # databases made by earlier versions get the new columns
-            self.conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")   # lets future versions migrate safely
+            self._upgrade()  # databases made by earlier versions get the new columns
+            self.conn.execute(
+                f"PRAGMA user_version={SCHEMA_VERSION}"
+            )  # lets future versions migrate safely
             self.conn.commit()
         except Exception:
-            self.conn.close()                                        # do not keep a damaged file open
+            self.conn.close()  # do not keep a damaged file open
             raise
 
     # (table, column, definition) added after version 1; checked on every start, so the upgrade is idempotent
-    _ADDED_COLUMNS = [("TypingSessions", "uncorrected_errors", "INTEGER DEFAULT 0"), ("DailyProgress", "sessions", "INTEGER DEFAULT 0")]
+    _ADDED_COLUMNS = [
+        ("TypingSessions", "uncorrected_errors", "INTEGER DEFAULT 0"),
+        ("DailyProgress", "sessions", "INTEGER DEFAULT 0"),
+    ]
 
     def _upgrade(self):
         for table, column, definition in self._ADDED_COLUMNS:
             have = {r["name"] for r in self.conn.execute(f"PRAGMA table_info({table})")}
             if column not in have:
-                self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+                self.conn.execute(
+                    f"ALTER TABLE {table} ADD COLUMN {column} {definition}"
+                )
 
     @property
     def schema_version(self) -> int:
@@ -64,3 +71,10 @@ class Database:
 
     def close(self):
         self.conn.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+        return False

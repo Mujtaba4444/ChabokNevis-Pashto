@@ -1,11 +1,12 @@
-# PyInstaller spec for PashtoType. Build from the project root:
-#     pyinstaller packaging/pashtotype.spec
-# Produces dist/PashtoType/PashtoType.exe (separate from any other app).
+# PyInstaller spec for ChabokNevis Pashto.
+# Build from the project root:
+# pyinstaller packaging/pashtotype.spec
+
 from pathlib import Path
 
-root = Path(SPECPATH).parent  # noqa: F821  (SPECPATH is provided by PyInstaller)
+root = Path(SPECPATH).parent
 
-a = Analysis(  # noqa: F821
+a = Analysis(
     [str(root / "main.py")],
     pathex=[str(root)],
     datas=[
@@ -16,7 +17,22 @@ a = Analysis(  # noqa: F821
     hiddenimports=[],
     excludes=["tkinter", "matplotlib", "numpy", "pytest"],
 )
-pyz = PYZ(a.pure)  # noqa: F821
-exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="PashtoType", console=False,  # noqa: F821
-          icon=str(root / "app" / "resources" / "icons" / "pashtotype.ico"))
-coll = COLLECT(exe, a.binaries, a.datas, name="PashtoType")  # noqa: F821
+
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="ChabokNevis Pashto",
+    console=False,
+    icon=str(root / "app" / "resources" / "icons" / "pashtotype.ico"),
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    name="ChabokNevis Pashto",
+)

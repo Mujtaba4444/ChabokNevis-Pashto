@@ -1,6 +1,8 @@
 """Content linter (no Qt): checks lessons and practice texts before they can reach a learner.
 
-Errors block a release; warnings are for the content reviewer. Run it with  python tools/lint_content.py"""
+Errors block a release; warnings are for the content reviewer. Run it with  python tools/lint_content.py
+"""
+
 from __future__ import annotations
 
 import re
@@ -12,10 +14,16 @@ PASHTO_SPECIFIC = "ټډړږښګڼڅځۍېئؤ"
 # letters that belong to Persian / Arabic / Urdu only; they must never appear in Pashto lesson text
 FORBIDDEN_LETTERS = "گڈٹڑںےہھۃكىۓ"
 LATIN_OR_DIGIT = re.compile(r"[A-Za-z0-9\u0660-\u0669]")
-LESSON_ID = re.compile(r"^L([1-3])-(\d{2})$")
-POOL_LIMITS = {"words": (1, 20), "sentences": (8, 140), "paragraphs": (60, 400), "conversation": (3, 80),
-               "educational": (8, 140), "literature": (8, 400)}
-LEVELS = (1, 2, 3)
+LESSON_ID = re.compile(r"^L([1-4])-(\d{2})$")
+POOL_LIMITS = {
+    "words": (1, 20),
+    "sentences": (8, 140),
+    "paragraphs": (60, 400),
+    "conversation": (3, 80),
+    "educational": (8, 140),
+    "literature": (8, 400),
+}
+LEVELS = (1, 2, 3, 4)
 
 
 @dataclass
@@ -40,20 +48,30 @@ def untypeable(text: str, layout) -> list[str]:
 
 def check_text(label: str, text: str, layout, report: Report):
     if canonical_text(text) != text:
-        report.errors.append(f"{label}: not in canonical Unicode form (decomposed marks, U+06C0 or invisible marks): re-save it as typed on the layout")
+        report.errors.append(
+            f"{label}: not in canonical Unicode form (decomposed marks, U+06C0 or invisible marks): re-save it as typed on the layout"
+        )
     bad = untypeable(text, layout)
     if bad:
-        report.errors.append(f"{label}: characters that cannot be typed on the layout: {' '.join(f'U+{ord(c):04X}' for c in bad)}")
+        report.errors.append(
+            f"{label}: characters that cannot be typed on the layout: {' '.join(f'U+{ord(c):04X}' for c in bad)}"
+        )
     if LATIN_OR_DIGIT.search(text):
-        report.errors.append(f"{label}: Latin letters or Latin/Arabic-Indic digits; use Pashto-style digits ۰-۹")
+        report.errors.append(
+            f"{label}: Latin letters or Latin/Arabic-Indic digits; use Pashto-style digits ۰-۹"
+        )
     forbidden = sorted({c for c in text if c in FORBIDDEN_LETTERS})
     if forbidden:
-        report.errors.append(f"{label}: Persian/Arabic/Urdu-only letters: {' '.join(f'U+{ord(c):04X}' for c in forbidden)}")
+        report.errors.append(
+            f"{label}: Persian/Arabic/Urdu-only letters: {' '.join(f'U+{ord(c):04X}' for c in forbidden)}"
+        )
     if "  " in text or text != text.strip():
         report.errors.append(f"{label}: stray or double spaces")
 
 
-def lint_lessons(lessons: list[dict], layout, locales: dict[str, dict] | None = None) -> Report:
+def lint_lessons(
+    lessons: list[dict], layout, locales: dict[str, dict] | None = None
+) -> Report:
     r = Report()
     seen: set[str] = set()
     introduced: set[str] = set()
@@ -92,30 +110,49 @@ def lint_lessons(lessons: list[dict], layout, locales: dict[str, dict] | None = 
         if int(d.get("pass_accuracy", 80)) not in range(50, 101):
             r.errors.append(f"{label}: pass_accuracy must be between 50 and 100")
         new = set(d.get("new", ""))
-        if int(m.group(1)) == 1:                       # Beginner: only letters that have been introduced so far
+        if (
+            int(m.group(1)) == 1
+        ):  # Beginner: only letters that have been introduced so far
             if new & introduced:
-                r.errors.append(f"{label}: introduces letters already introduced: {''.join(sorted(new & introduced))}")
+                r.errors.append(
+                    f"{label}: introduces letters already introduced: {''.join(sorted(new & introduced))}"
+                )
             if new - letters:
-                r.errors.append(f"{label}: announces new letters that do not appear in it: {''.join(sorted(new - letters))}")
+                r.errors.append(
+                    f"{label}: announces new letters that do not appear in it: {''.join(sorted(new - letters))}"
+                )
             early = letters - introduced - new
             if early:
-                r.errors.append(f"{label}: uses letters before they are introduced: {''.join(sorted(early))}")
+                r.errors.append(
+                    f"{label}: uses letters before they are introduced: {''.join(sorted(early))}"
+                )
             introduced |= new
         used_anywhere |= letters
         if locales:
             for code, loc in locales.items():
                 for part in ("title", "intro"):
                     if f"lesson.{lid}.{part}" not in loc:
-                        r.errors.append(f"{label}: missing locale key lesson.{lid}.{part} in '{code}'")
+                        r.errors.append(
+                            f"{label}: missing locale key lesson.{lid}.{part} in '{code}'"
+                        )
     for lv in LEVELS:
         if per_level[lv] == 0:
             r.errors.append(f"level {lv} has no lessons")
     missing = [c for c in PASHTO_SPECIFIC if c not in used_anywhere]
     if missing:
-        r.errors.append(f"Pashto-specific letters never practised in any lesson: {' '.join(missing)}")
-    r.stats = {"lessons": len(lessons), "per_level": per_level, "draft": draft, "reviewed": len(lessons) - draft}
+        r.errors.append(
+            f"Pashto-specific letters never practised in any lesson: {' '.join(missing)}"
+        )
+    r.stats = {
+        "lessons": len(lessons),
+        "per_level": per_level,
+        "draft": draft,
+        "reviewed": len(lessons) - draft,
+    }
     if draft:
-        r.warnings.append(f"{draft} of {len(lessons)} lessons are still drafts awaiting native-speaker review")
+        r.warnings.append(
+            f"{draft} of {len(lessons)} lessons are still drafts awaiting native-speaker review"
+        )
     return r
 
 
@@ -131,8 +168,12 @@ def lint_pool(pool: dict, layout) -> Report:
         for i, item in enumerate(items):
             check_text(f"pool/{cat}[{i}]", item, layout, r)
             if not lo <= len(item) <= hi:
-                r.errors.append(f"pool/{cat}[{i}]: length {len(item)} outside {lo}-{hi}")
+                r.errors.append(
+                    f"pool/{cat}[{i}]: length {len(item)} outside {lo}-{hi}"
+                )
         if not items:
-            r.warnings.append(f"pool/{cat} is empty: practice shows 'no exercises' for it (needs sourced, reviewed texts)")
+            r.warnings.append(
+                f"pool/{cat} is empty: practice shows 'no exercises' for it (needs sourced, reviewed texts)"
+            )
     r.stats = {cat: len(v) for cat, v in pool.items()}
     return r

@@ -5,6 +5,7 @@
 * English (en) is the fallback for any key missing in another language.
 * Adding a language = adding one JSON file (see README).
 """
+
 from __future__ import annotations
 
 import json
@@ -50,7 +51,10 @@ class Translator(QObject):
             except (OSError, ValueError, KeyError):
                 log.exception("Could not load locale file %s", path)
         if FALLBACK not in self._data:
-            self._data[FALLBACK], self._meta[FALLBACK] = {}, {"code": FALLBACK, "native": "English"}
+            self._data[FALLBACK], self._meta[FALLBACK] = {}, {
+                "code": FALLBACK,
+                "native": "English",
+            }
 
     def available(self) -> list[tuple[str, str]]:
         """[(code, native name)] with English first."""
@@ -94,13 +98,26 @@ class Translator(QObject):
         if text is None:
             text = default if default is not None else key
         raws = {}
-        for name, value in kw.items():                       # Raw values are swapped for placeholders and restored after localizing
+        for (
+            name,
+            value,
+        ) in (
+            kw.items()
+        ):  # Raw values are swapped for placeholders and restored after localizing
             if isinstance(value, Raw):
-                token = chr(0xE000 + len(raws))               # one private-use character: it contains no digit, so localizing leaves it alone
+                token = chr(
+                    0xE000 + len(raws)
+                )  # one private-use character: it contains no digit, so localizing leaves it alone
                 raws[token] = str(value)
                 kw[name] = token
         if kw:
             try:
+                if self.meta().get("digits") == "persian":
+                    text = re.sub(
+                        r"\{(\w+):0\d+d\}",
+                        r"{\1:d}",
+                        text,
+                    )
                 text = text.format(**kw)
             except (KeyError, IndexError, ValueError):
                 log.warning("Bad placeholders for key %s", key)
@@ -131,7 +148,10 @@ class Translator(QObject):
         def apply():
             for i in range(combo.count()):
                 d = combo.itemData(i)
-                combo.setItemText(i, self.tr(key_fmt.format(d), default=(defaults or {}).get(d)))
+                combo.setItemText(
+                    i, self.tr(key_fmt.format(d), default=(defaults or {}).get(d))
+                )
+
         apply()
         self.languageChanged.connect(lambda _c: apply())
 
@@ -152,7 +172,7 @@ class Translator(QObject):
             try:
                 self._apply_one(w, method, key, kw)
                 alive.append((ref, method, key, kw))
-            except RuntimeError:      # C++ widget already deleted
+            except RuntimeError:  # C++ widget already deleted
                 continue
         self._bindings = alive
 
